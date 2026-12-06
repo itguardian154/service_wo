@@ -48,7 +48,7 @@ class API_Service extends Controller
         }
     }
 
-    public function getServiceWhatsapp($telephone, $message, $masterMenuId = 20)
+    public function getServiceWhatsapp($telephone, $message, $masterMenuId = 14)
     {
         try {
             $client = new \GuzzleHttp\Client([
@@ -64,7 +64,7 @@ class API_Service extends Controller
                     'Accept' => 'application/json',
                 ],
                 'json' => [
-                    'master_module_id' => 10,
+                    'master_module_id' => 38,
                     'master_menu_id' => $masterMenuId,
                     'recipient_name' => 'Users',
                     'recipient_phone' => $telephone,
