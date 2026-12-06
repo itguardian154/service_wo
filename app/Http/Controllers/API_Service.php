@@ -2,9 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Config;
-
 class API_Service extends Controller
 {
     public function getDataKaryawan($request)
@@ -51,50 +48,59 @@ class API_Service extends Controller
         }
     }
 
-    public function sentWhatsapp($request)
+    public function getServiceWhatsapp($telephone, $message, $masterMenuId = 20)
     {
-        $telephone=''; $message='';
-        if (isset($request['telephone']) && $request['telephone']!='') {$telephone = $request['telephone'];}
-        if (isset($request['message']) && $request['message']!='') {$message = $request['message'];}
-        // $telephone='085941304991';
-        try
-        {
-            $urlServer = config('app.apiWhatsapp');
-            $client = new \GuzzleHttp\Client();
+        try {
+            $client = new \GuzzleHttp\Client([
+                'timeout' => 30,
+            ]);
 
-            $response = $client->request('POST', $urlServer, [
+            $baseUrl = rtrim(config('app.notificationBaseUrl'), '/');
+            $url = $baseUrl . '/notifications';
+
+            $response = $client->request('POST', $url, [
                 'headers' => [
-                    // 'Authorization' => '+PkfUaYYGfR1+gRCx9no',
-                    'Authorization' => '2RhqkkL3Vrp8FkRFcRpi',
-                    'Content-Type' => 'application/json',
+                    'Authorization' => config('app.notificationApiKey'),
+                    'Accept' => 'application/json',
                 ],
                 'json' => [
-                    'target' => $telephone,
-                    'message' => $message
+                    'master_module_id' => 10,
+                    'master_menu_id' => $masterMenuId,
+                    'recipient_name' => 'Users',
+                    'recipient_phone' => $telephone,
+                    'type' => 'text',
+                    'title' => 'Notification',
+                    'message' => $message,
+                    'assets' => null,
+                    'asset_name' => null,
+                    'delay' => 10,
                 ],
             ]);
-            $data = json_decode($response->getBody(), true);
-            if($data['status']==true)
-            {
-                return [
-                    'success' => true,
-                    'message' => 'Sent Message successful',
-                    'data' => $data['detail']
-                ];
-            }
-            else
-            {
-                return [
-                    'success' => false,
-                    'message' => 'failed response API Whatsapp',
-                    'data' =>''
-                ];
-            }
-            return $result;
+
+            $data = json_decode($response->getBody()->getContents(), true);
+            $success = !is_array($data) || !array_key_exists('status', $data)
+                ? true
+                : (bool) $data['status'];
+
+            return [
+                'success' => $success,
+                'message' => $success
+                    ? 'Sent notification successful'
+                    : 'Failed response API Notifications',
+                'data' => $data,
+            ];
+        } catch (\GuzzleHttp\Exception\RequestException $ex) {
+            $response = $ex->getResponse();
+
+            return [
+                'success' => false,
+                'message' => $ex->getMessage(),
+                'error' => $response ? (string) $response->getBody() : null,
+            ];
         } catch (\Exception $ex) {
             return [
                 'success' => false,
-                'message' => $ex->getMessage()
+                'message' => $ex->getMessage(),
             ];
         }
     }

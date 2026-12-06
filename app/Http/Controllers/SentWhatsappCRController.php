@@ -72,12 +72,8 @@ class SentWhatsappCRController extends Controller
        "Access : ".$this->getAccess(). " \n".
        $this->getWatermarkFooter();
      
-       $requestClassAPI = [];
-       $requestClassAPI['telephone'] = $telephone;
-       $requestClassAPI['message'] = $message;
-    
        $classAPI = new API_Service();
-       $resultClassAPI = $classAPI->sentWhatsapp($requestClassAPI);
+       $resultClassAPI = $classAPI->getServiceWhatsapp($telephone, $message);
        return $resultClassAPI;
    }
 
@@ -96,12 +92,8 @@ class SentWhatsappCRController extends Controller
        "Access : ".$this->getAccess(). " \n".
        $this->getWatermarkFooter();
      
-       $requestClassAPI = [];
-       $requestClassAPI['telephone'] = $telephone;
-       $requestClassAPI['message'] = $message;
-    
        $classAPI = new API_Service();
-       $resultClassAPI = $classAPI->sentWhatsapp($requestClassAPI);
+       $resultClassAPI = $classAPI->getServiceWhatsapp($telephone, $message);
        return $resultClassAPI;
    }
 
@@ -141,12 +133,8 @@ class SentWhatsappCRController extends Controller
        "Access : ".$this->getAccess(). " \n".
        $this->getWatermarkFooter();
      
-       $requestClassAPI = [];
-       $requestClassAPI['telephone'] = $telephone;
-       $requestClassAPI['message'] = $message;
-    
        $classAPI = new API_Service();
-       $resultClassAPI = $classAPI->sentWhatsapp($requestClassAPI);
+       $resultClassAPI = $classAPI->getServiceWhatsapp($telephone, $message);
        return $resultClassAPI;
    }
    

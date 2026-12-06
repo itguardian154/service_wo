@@ -21,6 +21,8 @@ return [
     'name' => env('APP_NAME', 'Service Work Order'),
      'apiItDesk' => env('API_SERVICE_ITDesk', 'Service IT Desk'),
     'apiWhatsapp' => env('API_SERVICE_WHATSAPP', 'API URL Whatsapp'),
+    'notificationBaseUrl' => env('NOTIFICATION_BASE_URL'),
+    'notificationApiKey' => env('NOTIFICATION_API_KEY'),
     
     /*
     |--------------------------------------------------------------------------
